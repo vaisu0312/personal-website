@@ -1,0 +1,196 @@
+:root {
+  /* Three-colour palette: change these to restyle the page */
+  --bg: #fafaf7;
+  --text: #1d2327;
+  --accent: #0b6e69;
+
+  /* Shades made from the three colours above */
+  --surface: #ffffff;
+  --muted: color-mix(in srgb, var(--text) 75%, var(--bg));
+  --border: color-mix(in srgb, var(--text) 15%, var(--bg));
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+a { color: var(--accent); }
+
+a:focus-visible {
+  outline: 0.2rem solid var(--accent);
+  outline-offset: 0.2rem;
+}
+
+/* Shared centred column */
+.wrap {
+  width: min(100% - 2rem, 62rem);
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -10rem;
+  background: var(--surface);
+  padding: 0.5rem 1rem;
+}
+.skip-link:focus { top: 1rem; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Header: Flexbox */
+.site-header { border-bottom: 1px solid var(--border); }
+
+.header-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding-block: 1rem;
+}
+
+.brand {
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav-list, .contact-list, .skills-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+/* Sections */
+section {
+  padding-block: 3rem;
+  scroll-margin-top: 1rem;
+}
+
+section + section { border-top: 1px solid var(--border); }
+
+h1, h2, h3 { line-height: 1.2; }
+h1 { font-size: clamp(2rem, 1.4rem + 3vw, 3.5rem); margin: 0 0 1rem; }
+h2 { font-size: 1.6rem; margin: 0 0 1.5rem; }
+h3 { font-size: 1.15rem; margin: 0; }
+
+.intro { padding-block: 4rem; }
+.intro p { max-width: 38rem; }
+.lead { font-size: 1.25rem; color: var(--muted); }
+
+.button {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: var(--surface);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Skills and projects: Grid that fits as many columns as there is room for */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: 0.75rem;
+}
+
+.skills-grid li {
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  text-align: center;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1.25rem;
+}
+
+/* Each card is a Flexbox column, so links line up along the bottom */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+.card p { margin: 0; color: var(--muted); }
+.card a { margin-top: auto; }
+
+.contact-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.contact-list a {
+  display: block;
+  padding: 0.6rem 1.25rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.5rem;
+  text-decoration: none;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+}
+
+/* Links are at least 44px tall, so they are easy to tap */
+.brand, .nav-list a, .card a, .contact-list a, .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+}
+.card a { align-self: flex-start; }
+
+/* Hover effects */
+.nav-list a { text-decoration: none; }
+.nav-list a:hover, .card a:hover { text-decoration: underline; text-underline-offset: 0.3rem; }
+.card:hover { border-color: var(--accent); }
+.button:hover { background: var(--text); }
+.contact-list a:hover { background: var(--accent); color: var(--surface); }
+
+/* Screens below 700px (43.75rem) */
+@media (max-width: 43.74rem) {
+  .header-row { flex-direction: column; }
+  .intro { padding-block: 2.5rem; }
+  section { padding-block: 2rem; }
+  .button, .contact-list a { display: flex; }
+  .contact-list { flex-direction: column; }
+  .projects-grid { grid-template-columns: 1fr; }
+}
